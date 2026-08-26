@@ -1,1 +1,1 @@
-web: gunicorn monprojet.wsgi
+web: python manage.py migrate && gunicorn monprojet.wsgi
