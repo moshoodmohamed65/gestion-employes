@@ -1,0 +1,29 @@
+{% extends "employe/base.html" %}
+
+{% block content %}
+
+<div class="w-full bg-base-200 p-6">
+   
+    <div class="mb-6">
+        <a href="{% url 'ajouter_employe' %}" class="btn btn-primary w-full">Ajouter un employé</a>
+    </div>
+
+    <div class="space-y-6 w-full">
+        {% for emp in employes %}
+        <div class="card bg-base-100 shadow-md p-6 mx-2">
+            <h2 class="text-lg font-bold">{{ emp.nom }}</h2>
+            <p class="text-sm">{{ emp.email }}</p>
+            <div class="flex gap-2 mt-3">
+                <p class="badge badge-soft badge-primary">{{ emp.poste }}</p>
+                <p class="badge badge-dash badge-primary">{{ emp.salaire }} €</p>
+            </div>
+            <div class="flex gap-2 mt-3">
+                <a href="{% url 'modifier_employe' emp.id %}" class="btn btn-primary btn-sm">modifier</a>
+                <a href="{% url 'supprimer_employe' emp.id %}" class="btn btn-error btn-soft btn-sm">supprimer</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
